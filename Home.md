@@ -9,6 +9,7 @@ Every subject throughout the year will have it's separate folder where everythin
 * Computer Science Basics - CSB _/a theoretical subject covering the basics of the history of computers, programming languages, etc./_
 * Programming Basics - PB _/a JavaScript oriented course/_
 * Object-Oriented Programming - OOP _/a TypeScript oriented course where we have not only a case study exam, but throughout the block we have to develop a game based on OOP principles/_
+* Framework Project 1 - _/a PHP and Laravel course/_
 
 ### 🚀 Exam explanation
 1. PCO - there is an assessment in front of a lecturer where you need to present the website and its features, your motivation and career choice. There are 2 documents to be filled with some feedback and progress of the website. There is also a website fair where all student gather and present their websites, and top 3 most liked ones are rewarded with small prizes from the lecturers.
@@ -21,6 +22,7 @@ Every subject throughout the year will have it's separate folder where everythin
 * CSB - Frans Blauw
 * PB - Daan de Waard, Elio Tolhoek
 * OOP - Frans Blauw
+* FPR1 - Frans Blauw
 
 ### 🎉 Contact me for more information
 I am always open for more specific questions from all students walking along this path just like I did!
