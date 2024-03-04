@@ -339,4 +339,5 @@ In every model that corresponds to a table, you should add `protected $fillable`
 ***
 
 ## Simple CRUD
-
+> [!NOTE]  
+> more information will be added regarding the routes needed, the methods in the controller as well as the implementation inside the views
