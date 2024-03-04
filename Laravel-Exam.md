@@ -1,5 +1,11 @@
 # Laravel Exam Cheat sheet
 
+## Table of Contents
+
+- [Cloning a GitHub Classroom's repository](#cloning-a-gitHub-classroom's-repository)
+- [More Sections...](#more-sections)
+---
+
 ## Cloning a GitHub Classroom's repository
 1. Open the code section of the GitHub repository you want to work on. Click on the green button 'Code' and copy the given URL.
 
