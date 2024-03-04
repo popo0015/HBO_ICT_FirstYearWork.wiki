@@ -157,11 +157,27 @@ In our Laravel exam, a database will already be in mind. In the `.env` file you 
 You then can create tables that will contain the needed information. That can be done in several ways:
 1. You can create tables directly from PHPMyAdmin by the click of a few buttons, but let's say that is the 'no-coding' and static way that we avoid.
 2. You can use the SQL menu in PHPMyAdmin to write your script there.
-3. What we do for the Laravel Exam - we will create [migrations](#migrations-and-seeders). They can be created one - you define the structure of your tables there, and then with one simple command, you can recreate those tables, on every device you clone your repository to.
+3. What we do for the Laravel Exam - we will create [migrations](#migrations-and-seeders). They can be created once - you define the structure of your tables there, and then with one simple command, you can recreate those tables, on every device you clone your repository to.
 
 ***
 
 ## Migrations and seeders
+
+### Migrations
+Migrations are like version control for your database, allowing your team to define and share the application's database schema definition (= table structure). If you have ever had to tell a teammate to manually add a column to their local database schema after pulling in your changes from source control, you've faced the problem that database migrations solve.
+
+You may use the `make:migration` Artisan command to generate a database migration. The new migration will be placed in your `database/migrations` directory. Each migration filename contains a timestamp that allows Laravel to determine the order of the migrations:
+```sh
+php artisan make:migration create_flights_table
+```
+
+Laravel will use the name of the migration to attempt to guess the name of the table and whether or not the migration will be creating a new table. If Laravel is able to determine the table name from the migration name, Laravel will pre-fill the generated migration file with the specified table. Otherwise, you may simply specify the table in the migration file manually.
+
+> [!WARNING]  
+> If you would like to specify a custom path for the generated migration, you may use the `--path` option when executing the `make:migration` command. The given path should be relative to your application's base path.
+
+
+### Seeders
 
 ***
 
