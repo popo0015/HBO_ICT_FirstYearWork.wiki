@@ -159,6 +159,14 @@ You then can create tables that will contain the needed information. That can be
 2. You can use the SQL menu in PHPMyAdmin to write your script there.
 3. What we do for the Laravel Exam - we will create [migrations](#migrations-and-seeders). They can be created once - you define the structure of your tables there, and then with one simple command, you can recreate those tables, on every device you clone your repository to.
 
+Most of the actions you need to perform on a database are done with SQL statements. SQL statements consists of keywords that are easy to understand. SQL keywords are NOT case sensitive: `select` is the same as `SELECT`. Semicolon is the standard way to separate each SQL statement in database systems that allow more than one SQL statement to be executed in the same call to the server. Some of The Most Important SQL Commands
+* `SELECT` - extracts data from a database
+* `UPDATE` - updates data in a database
+* `DELETE` - deletes data from a database
+* `INSERT INTO` - inserts new data into a database
+* `CREATE TABLE` - creates a new table
+* `DROP TABLE` - deletes a table
+
 ***
 
 ## Migrations and seeders
@@ -176,9 +184,159 @@ Laravel will use the name of the migration to attempt to guess the name of the t
 > [!WARNING]  
 > If you would like to specify a custom path for the generated migration, you may use the `--path` option when executing the `make:migration` command. The given path should be relative to your application's base path.
 
+In the migration we `CREATE` the table we want. It is good practice to name the migration `create-nameOfTable-table`. Laravel will then be able to magically connect a table called `nameOfTable` with your migration and give you some code to start with. You then have to add the other columns to your table. Here is an example:
+
+```php
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('tasks', function (Blueprint $table) {
+            $table->id();
+            $table->string('title');
+            $table->text('description');
+            $table->integer('priority')->default(1);
+            $table->string('state')->default('new');
+            $table->integer('time_estimated')->nullable();
+            $table->integer('time_spent')->default(0);
+            $table->timestamp('completed_at')->nullable();
+            $table->foreignId('project_id')
+                ->after('id')
+                ->nullable()
+                ->constrained()
+                ->cascadeOnUpdate()
+                ->cascadeOnDelete();
+            $table->timestamps();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('tasks');
+    }
+};
+```
+
+The up() function is what the migration is mainly about. There you create the structure of your table `Schema::create('tableName', function (Blueprint $table) {}`. The `Blueprint` is connecting your migration to already existing structure and commands regarding table creation. When you first create the migration, the only attributes inside will be the `$table->id();` and `$table->timestamps();`. These are Laravel generated and they basically create a primary key that autoincrements and is unique, as well as `created_at` and `updated_at` columns that can get your time of creation and in case of update, time of update, to fill in the table automatically. You don't have to worry about those. In between them you put the structure of your table. You can choose different types as `integer`, `string`, `text`, etc. This allows the database table to know what values to expect and how much space in the memory it should allocate to those cells. There are options to add `->nullable()` and `->default(some default value);` that can further make the rules more strict.
+
+The foreign key is generally added with another migration called for example `add-anotherTableName-id-to-yourTableName-table`. The migration file follows the same structure but in the `Schema::create('tableName', function (Blueprint $table) {}` you just add the foreign key command you see in the previous code extract, see here as well:
+
+```php
+$table->foreignId('project_id')
+                ->after('id')
+                ->nullable()
+                ->constrained()
+                ->cascadeOnUpdate()
+                ->cascadeOnDelete();
+```
+
+The `project_id` is again Laravel magic and it tells Laravel to search for a table called `projectS` and then get its id. The `cascade` option define that if a change is made in that table, its values, that you might find in other tables will also change.
+
+The `down()` method basically is for reversing the migration. If you have made a mistake you can `rollback`. It is recommended to fill it in as well. Here is the php command: 
+```sh
+php artisan migrate:rollback
+```
 
 ### Seeders
+
+Laravel provides a simple method to seed test data into a database using seeder classes. You can perform database seeding in Laravel to add fake data into the database for testing purposes. While migrations acts on the structure of the database, seeds acts on the data itself. Furthermore, a migration can only be run once, can be undone (run down) and can have dependencies, where a seed can be run as many time as you want, don't have automatic dependencies check and can't be undone.  All seed classes are stored in the `database/seeders` directory. By default, a `DatabaseSeeder` class is defined for you. From this class, you may use the call method to run other seed classes, allowing you to control the seeding order.
+
+For example, here is the `DatabaseSeeder` file:
+```php
+<?php
+
+namespace Database\Seeders;
+
+// use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use Illuminate\Database\Seeder;
+
+class DatabaseSeeder extends Seeder
+{
+    /**
+     * Seed the application's database.
+     */
+    public function run(): void
+    {
+        $this->call([
+            PostSeeder::class,
+            TaskSeeder::class,
+            ProjectSeeder::class
+        ]);
+    }
+}
+```
+
+> [!IMPORTANT]  
+> Here you can see that 3 seeder files are called. They will be executed chronologically - by the order they have been called. That is important for when you create depending tables - like Country -> Cities. A city can not be present if there is no country. So you first need to create the country, to have a city in it. In such cases, the order of the seeders is important.
+
+Here is one of the seeders called: `ProjectSeeder`:
+```php
+<?php
+
+namespace Database\Seeders;
+
+use App\Models\Project;
+use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use Illuminate\Database\Seeder;
+
+class ProjectSeeder extends Seeder
+{
+    private $data = [
+        [
+            "title" => "Secure Network Protocols",
+            "description" => "<p>Develop and implement <i>secure network protocols </i>for data communication. Emphasis on encryption, authentication, and efficient data transfer. Knowledge of cryptography is essential.</p><p><strong>Prerequisites:</strong> Networking and cryptography fundamentals.</p><p><i>Duration:</i> 4 months</p>"
+        ],
+        [
+            "title" => "High-Performance Computing",
+            "description" => "<p>This project involves optimizing code for high-performance computing environments. Topics include parallel programming, GPU acceleration, and optimizing algorithms for speed.</p><p><strong>Skills:</strong> Parallel programming, CUDA, OpenMP.</p><p><i>Duration:</i> 6 months</p>"
+        ]
+    ];
+
+    /**
+     * Run the database seeds.
+     */
+    public function run(): void
+    {
+        foreach($this->data as $item) {
+            Project::create($item);
+        }
+    }
+}
+```
+
+You create an array with the data you want to use and then for each associative array (an array that has a structure `key` => `value` instead of only values inside) - using a foreach loop, you create a new instance of the Model. In this case the simplified Project model looks like this:
+```php
+<?php
+
+namespace App\Models;
+
+use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Casts\Attribute;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+
+class Project extends Model
+{
+    use HasFactory;
+
+    protected $fillable = ['title', 'description'];
+}
+
+```
+
+In every model that corresponds to a table, you should add `protected $fillable` and then inside of that array, the columns' names.
 
 ***
 
 ## Simple CRUD
+
