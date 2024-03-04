@@ -31,7 +31,21 @@ cd name-of-repository
 ```sh
 php artisan key:generate
 ```
-9. Start Apache and MySQL (in case you are using XAMPP)
+9. Start Apache and MySQL (in case you are using XAMPP) and you need to change the Directory Root to open your application.
+* In XAMPP next to Apache, click on `Config` button and choose `Apache (httpd:conf)`
+* In the text file that opens, search for DocumentRoot by clicking `Ctrl + F`.
+* You will likely find this code (if you have just installed XAMPP) or just a continuation of those links:
+```sh
+DocumentRoot "C:\xampp\htdocs"
+<Directory "C:\xampp\htdocs">
+```
+* Open the folder where our folder is, copy the link to it from the search box and paste it in those two lines above.
+* Add `\public` at the end of both of them. It should look something like:
+```sh
+DocumentRoot "C:\xampp\htdocs\name-of-folder\public"
+<Directory "C:\xampp\htdocs\name-of-folder\public">
+```
+* This procedure ensures that when you type `localhost`, the `index.php` file in your public folder that is in the root of your directory is run.
 10. Write `localhost` in the browser
 
 If everything is executed correctly, your application (or Laravel's one - if there is nothing done inside the project) should be visible on screen.
