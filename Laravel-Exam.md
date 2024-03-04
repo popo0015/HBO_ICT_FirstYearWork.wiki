@@ -14,6 +14,12 @@
 
 ---
 
+## Important for Laravel exam
+> [!NOTE]  
+> steps will be added soon - referencing to other parts of this document
+1. First you need to [clone the repository given](#cloning-a-repository) and run all the necessary commands described.
+2. Secondly, you need to design you tables for the database - think about what information you need to include, what type each one should be, and what connections should be made between tables (foreign keys). Then implement the table structure in your [migrations](#migrations-and-seeders).
+
 ## Cloning a repository
 > [!NOTE]  
 > How to clone the repository of your task from GitHub Classroom or GitHub as a whole?
