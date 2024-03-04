@@ -18,6 +18,12 @@
 > [!NOTE]  
 > steps will be added soon - referencing to other parts of this document
 1. First you need to [clone the repository given](#cloning-a-repository) and run all the necessary commands described.
+> [!IMPORTANT]  
+> If your composer is usually very slow, there might be a quick fix. <br>
+> Go to your XAMPP -> Apache -> Config -> PHP php.ini -> Search for ZIP <br>
+> There should be a line `;extension=zip` <br>
+> Remove the `;` ad save. <br>
+> It should be fixed. ;)
 2. Secondly, you need to design you tables for the database - think about what information you need to include, what type each one should be, and what connections should be made between tables (foreign keys). Then implement the table structure in your [migrations](#migrations-and-seeders).
 
 ## Cloning a repository
