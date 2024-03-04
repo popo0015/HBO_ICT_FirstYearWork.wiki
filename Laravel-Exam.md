@@ -2,6 +2,7 @@
 
 ## Table of Contents
 
+- [Important for Laravel exam](#important-for-laravel-exam)
 - [Cloning a repository](#cloning-a-repository)
 - [Routes explanation](#routes-explanation)
 - [Views](#views)
@@ -339,5 +340,165 @@ In every model that corresponds to a table, you should add `protected $fillable`
 ***
 
 ## Simple CRUD
-> [!NOTE]  
-> more information will be added regarding the routes needed, the methods in the controller as well as the implementation inside the views
+> [!IMPORTANT]  
+> CRUD is an acronym for **C**reate, **R**ead, **U**pdate, and **D**elete. CRUD operations are basic data manipulation for database.
+
+1. You first need to create a table in your database - in FPR 1 we will do this in the migration, with the shown code above (check (migrations)[#migrations-and-seeders]). Here is the info in the `up()` function inside the `create_posts_table`:
+```php
+Schema::create('posts', function (Blueprint $table) {
+    $table->id();
+    $table->string('title');
+    $table->text('excerpt');
+    $table->longText('body');
+    $table->timestamps();
+});
+```
+2. Then we create a landing page for our CRUD application (usually we name this view `index.blade.php` and its route will redirect to the corresponding controller and the method `index`). This view usually have the items in the database displayed as a list (each and every one can be clicked to view its details - which goes to a view called - `show.blade.php`), and you can have a button for creation of another instance. You either have to make a separate route for each of the 7 main methods that are used in the CRUD, or create one `resource` that defines all. Here is an example of the route if its separate:
+```php
+Route::get('posts', [PostController::class, 'index'])->name('posts.index');
+```
+3. In the `PostController` you need to add the `index` method:
+```php
+/**
+     * Display a listing of Posts.
+     */
+    public function index()
+    {
+        return view('posts.index', [
+            'posts' => Post::all()
+        ]);
+    }
+```
+4. Which on its own calls the `posts.index` view and passes a parameter called $posts that is an array. That array consists of `Post:all()`. `Post` corresponds to the model that connects the view to the table in the database. `Post:all()` basically calls all rows from a table called `posts` from the database and assigns them as array values. When you go to the `posts.index` blade file (our view), you have basic HTML and CSS. The most important part of that view is the section you loop through the array you have passed. In order to show all posts, in this example, you have to go through each item in the array and make the same html structure for it. Another important part is the Create button.
+```html
+<div class="navbar-end">
+    <a href="{{ route('posts.create') }}" class="button is-primary">Create a New Blog Post</a>
+</div>
+// ...
+@foreach($posts as $post)
+    <article class="media">
+        <div class="media-content">
+            <div class="content">
+                <a class="is-size-5" href="{{ route('posts.show', $post) }}">
+                    {{ $post->title }}
+                </a>
+                <br>
+                <div class="is-size-7">
+                    {!! $post->excerpt !!}
+                </div>
+            </div>
+        </div>
+    </article>
+@endforeach
+```
+5. You need to create the `posts.show` route and method in the `PostController`. Here is the route in the `web.php`:
+```php
+Route::get('posts/{post}', [PostController::class, 'show'])->name('posts.show');
+```
+And the `show` method in the `PostController`:
+```php
+/**
+* Display the specified Post.
+*/
+public function show(Post $post)
+{
+    return view('posts.show', [
+        'post' => $post
+    ]);
+}
+```
+6. As you saw, we added a button that redirects the user to a view called `posts.create`. Here is the route for that:
+```php
+Route::get('posts/create', [PostController::class, 'create'])->name('posts.create');
+```
+The `create` method in the `PostController`:
+```php
+/**
+* Show the form for creating a new Post.
+*/
+public function create()
+{
+     return view('posts.create');
+}
+```
+The `posts.create` view we will have a form that will have input for all of the table's columns. It will mainly be HTML and CSS. Key things to know are:
+* `@csrf` is added directly after the `<form>` tag - it represents cross-site request forgery (also known as CSRF) which is a web security vulnerability that allows an attacker to induce users to perform actions that they do not intend to perform. It allows an attacker to partly circumvent the same origin policy, which is designed to prevent different websites from interfering with each other. That is why we put this command after the beginning of the form, so that Laravel makes sure that every time you submit this form, a special and unique token is created and attached to your request.
+* In the `action` attribute in the `<form>` tag you need to specify the location/route where the `Submit` button will lead to.
+* The `method="POST"` attribute in the `<form>` tag shows that this form is sending a `post request`.
+* The `name` attribute in the `input` is the most important - it should correspond to a column in your database table. In the following example you can see that the `name` attribute is called `title`. There are quite a few other places where it mentioned - recommended is that in all those places, you substitute the `title` with your specific column name.
+* `value="{{ old('title') }}"` basically gives you the value you have written, if you refresh the page, so that you don't lose the text you have written, in case of accidental refreshing.
+* In the following example, it is also given how to handle `@error`. Basically you can copy this code and just update all the attributes that are now equal to `title`.
+
+Here is a part of the `posts.create` blade file:
+```php
+<form action="{{ route('posts.store') }}" method="POST">
+            @csrf
+            <h1 class="title is-4">Create a New Blog Post</h1>
+            <br>
+            <h2 class="subtitle is-6 is-italic">
+                Please fill out all the form fields and click 'Submit'
+            </h2>
+
+            {{-- Here are all the form fields --}}
+            <div class="field">
+                <label for="title" class="label">Title</label>
+                <div class="control has-icons-right">
+                    <input type="text" name="title" placeholder="Enter the post's title..."
+                           class="input @error('title') is-danger @enderror"
+                           value="{{ old('title') }}" autocomplete="title" autofocus>
+                    @error('title')
+                    <span class="icon has-text-danger is-small is-right">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </span>
+                    @enderror
+                </div>
+                @error('title')
+                <p class="help is-danger">{{ $message }}</p>
+                @enderror
+            </div>
+            // ...
+            <div class="field is-grouped">
+                <div class="control">
+                    <button type="submit" class="button is-primary">Save</button>
+                </div>
+                <div class="control">
+                    <a type="button" href="{{ url()->previous() }}" class="button is-light">Cancel</a>
+                </div>
+                <div class="control">
+                    <button type="reset" class="button is-warning">Reset</button>
+                </div>
+            </div>
+        </form>
+```
+7. The next step is to store the information you are trying to create. That is why in the `action` in the `<form>` tag, we have a `{{route('posts.store')}}`. That calls this route:
+```php
+Route::post('posts', [PostController::class, 'store'])->name('posts.store');
+```
+Which on its side calls the `PostController` and the `store` method:
+```php
+/**
+     * Store a newly created Post in storage.
+     */
+    public function store(Request $request)
+    {
+        // Validate the request
+        $validated = $request->validate([
+            'title' => 'required',
+            'excerpt' => 'required',
+            'body' => 'required',
+        ]);
+
+        // Create a new Post model object, mass-assign its attributes with
+        // the validated data and store it to the database
+        $post = Post::create($validated);
+
+        // Redirect to the blog index page
+        return redirect()->route('posts.index');
+    }
+```
+Here a validation of the data sent is made - this is called server-side validation. This method redirects the user to the list of posts - `posts.index` so no extra view is made for the `store` method.
+
+8. Edit button, route, method, blade file
+9. Update route and method
+10. Delete button, route, method, blade component
+11. Destroy route and method
