@@ -50,6 +50,9 @@ $table->string('name');
             $table->text('waldo')->nullable();
             $table->double('grault')->default(2.71828);
 ```
+7. You create a model - `php artisan make:model Bar` and add in a `protected $fillable = [];` all the names of the columns of your table.
+8. You need to make a seeder - `php artisan make:seeder BarSeeder` and you can either implement the information with a `$data` attribute and then a `@foreach` like in [seeders](#seeders) or you can use factories.
+
 ## Cloning a repository
 > [!NOTE]  
 > How to clone the repository of your task from GitHub Classroom or GitHub as a whole?
