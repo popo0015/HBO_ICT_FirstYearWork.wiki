@@ -21,9 +21,7 @@
 > [!IMPORTANT]  
 > If your composer is usually very slow, there might be a quick fix. <br>
 > Go to your XAMPP -> Apache -> Config -> PHP php.ini -> Search for ZIP <br>
-> There should be a line `;extension=zip` <br>
-> Remove the `;` ad save. <br>
-> It should be fixed. ;)
+> There should be a line `;extension=zip`. Remove the `;` ad save. It should be fixed. ;)
 2. Secondly, you need to create a database in `PHPMyAdmin` - you open it, click on `Database` tab, enter the name of the database you have to work with (specified in the `.env` file in `DB_DATABASE`) and the create. Your application will now have connected to a database to work with. Now you may need to run some migrations in order to render the beginning of your exam.
 3. Don't forget to refactor the `README.md` - under chapter Authors, add yourself as one of the authors. Your name and GitHub account name MUST be visible. And check your list with instructions to see if there is anything specific to do before you start.
 4. Create a model to handle the thing you will be adding. Add it to the navigation through the `components.main.blade.php` and make a route for it:
@@ -42,8 +40,16 @@ public function index()
     }
 ```
 Then create a blade file with the command `php artisan make:view bars.index`.
-6. Then, you need to design you tables for the database - think about what information you need to include, what type each one should be, and what connections should be made between tables (foreign keys). Then implement the table structure in your [migrations](#migrations-and-seeders).
-
+6. Then, you need to design your table - think about what information you need to include (look at the ERD - `Entity Relationship Diagram`, you are given - database tables diagram), what type each one should be, and what connections should be made between tables (foreign keys). Then implement the table structure in your [migrations](#migrations-and-seeders).
+```sh
+php artisan mike:migration create_bars_table
+```
+And here is the info we add (for example using the practice exam):
+```php
+$table->string('name');
+            $table->text('waldo')->nullable();
+            $table->double('grault')->default(2.71828);
+```
 ## Cloning a repository
 > [!NOTE]  
 > How to clone the repository of your task from GitHub Classroom or GitHub as a whole?
