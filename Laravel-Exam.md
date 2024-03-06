@@ -26,7 +26,19 @@
 > It should be fixed. ;)
 2. Secondly, you need to create a database in `PHPMyAdmin` - you open it, click on `Database` tab, enter the name of the database you have to work with (specified in the `.env` file in `DB_DATABASE`) and the create. Your application will now have connected to a database to work with. Now you may need to run some migrations in order to render the beginning of your exam.
 3. Don't forget to refactor the `README.md` - under chapter Authors, add yourself as one of the authors. Your name and GitHub account name MUST be visible. And check your list with instructions to see if there is anything specific to do before you start.
-4. Then, you need to design you tables for the database - think about what information you need to include, what type each one should be, and what connections should be made between tables (foreign keys). Then implement the table structure in your [migrations](#migrations-and-seeders).
+4. Create a model to handle the thing you will be adding. Add it to the navigation through the `components.main.blade.php` and make a route for it:
+```php
+Route::resource('/bars', BarController::class);
+```
+5. Now you need to implement the controller. To view all functions you need to add, run the following command in the terminal:
+```sh
+php artisan route:list
+```
+After the `/bars` in this instance, you will see 7 routes that start with it. At the end of each line, you will see the name of the method you need to create. Create them in the controller and fill in the index:
+```php
+
+```
+6. Then, you need to design you tables for the database - think about what information you need to include, what type each one should be, and what connections should be made between tables (foreign keys). Then implement the table structure in your [migrations](#migrations-and-seeders).
 
 ## Cloning a repository
 > [!NOTE]  
