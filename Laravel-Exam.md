@@ -471,44 +471,17 @@ The `posts.create` view we will have a form that will have input for all of the 
 
 Here is a part of the `posts.create` blade file:
 ```php
-<form action="{{ route('posts.store') }}" method="POST">
-            @csrf
-            <h1 class="title is-4">Create a New Blog Post</h1>
-            <br>
-            <h2 class="subtitle is-6 is-italic">
-                Please fill out all the form fields and click 'Submit'
-            </h2>
-
-            {{-- Here are all the form fields --}}
-            <div class="field">
-                <label for="title" class="label">Title</label>
-                <div class="control has-icons-right">
-                    <input type="text" name="title" placeholder="Enter the post's title..."
-                           class="input @error('title') is-danger @enderror"
-                           value="{{ old('title') }}" autocomplete="title" autofocus>
-                    @error('title')
-                    <span class="icon has-text-danger is-small is-right">
-                        <i class="fas fa-exclamation-triangle"></i>
-                    </span>
-                    @enderror
-                </div>
-                @error('title')
-                <p class="help is-danger">{{ $message }}</p>
-                @enderror
-            </div>
-            // ...
-            <div class="field is-grouped">
-                <div class="control">
-                    <button type="submit" class="button is-primary">Save</button>
-                </div>
-                <div class="control">
-                    <a type="button" href="{{ url()->previous() }}" class="button is-light">Cancel</a>
-                </div>
-                <div class="control">
-                    <button type="reset" class="button is-warning">Reset</button>
-                </div>
-            </div>
-        </form>
+<form action="{{route('posts.store')}}" method="POST">
+        @csrf
+        <div>
+            <input type="text" name="name"
+            value="{{old('name')}}">
+            @error('name')<p>{{$message}}</p>@enderror
+        </div>
+        
+        <button type="submit" class="button is-primary">Save</button>
+        <button type="reset" class="button is-warning">Reset</button>
+    </form>
 ```
 7. The next step is to store the information you are trying to create. That is why in the `action` in the `<form>` tag, we have a `{{route('posts.store')}}`. That calls this route:
 ```php
