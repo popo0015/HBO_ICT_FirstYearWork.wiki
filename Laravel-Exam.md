@@ -10,6 +10,7 @@
 - [Models](#models)
 - [Database](#database)
 - [Migrations and seeders](#migrations-and-seeders)
+- [Factories](#factories)
 - [Simple CRUD](#simple-crud)
 
 ---
@@ -376,6 +377,21 @@ class Project extends Model
 ```
 
 In every model that corresponds to a table, you should add `protected $fillable` and then inside of that array, the columns' names.
+
+***
+
+## Factories
+When testing your application or seeding your database, you may need to insert a few records into your database. Instead of manually specifying the value of each column, Laravel allows you to define a set of default attributes for each of your Eloquent models using model factories. It basically is dummy data that you can insert. While the seeder can add already useful information to your database table, factories are used for testing process of development to add data that you can work with and experiment. You can create a factory:
+```sh
+php artisan make:factory BarFactory
+```
+You then need to fill in the `public function definition(): array{return [];}` with all your column names and use `'name'=>$this->faker->name()` and instead of `->name()` you can add other types of data to be imported into your table.
+
+Afterwards you call this factory in your `BarSeeder` in the `public function run(): void {}` by:
+```php
+Bar::factory()->count(10)->create();
+```
+You can specify the amount of times you want to create that data - the `create()` allows you to write that data in the database, while the `make()` method only creates those attributes.
 
 ***
 
