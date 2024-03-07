@@ -52,7 +52,7 @@ $table->string('name');
             $table->double('grault')->default(2.71828);
 ```
 7. You create a model - `php artisan make:model Bar` and add in a `protected $fillable = [];` all the names of the columns of your table.
-8. You need to make a seeder - `php artisan make:seeder BarSeeder` and you can either implement the information with a `$data` attribute and then a `@foreach` like in [seeders](#seeders) or you can use factories.
+8. You need to make a seeder - `php artisan make:seeder BarSeeder` and you can either implement the information with a `$data` attribute and then a `@foreach` like in [seeders](#seeders) or you can use [factories](#factories).
 9. Start implementing the [CRUD](#simple-crud) by adding a loop in the index page and then the create, show, edit, delete views.
 
 ## Cloning a repository
