@@ -483,6 +483,7 @@ The `posts.create` view we will have a form that will have input for all of the 
 * The `method="POST"` attribute in the `<form>` tag shows that this form is sending a `post request`.
 * The `name` attribute in the `input` is the most important - it should correspond to a column in your database table. In the following example you can see that the `name` attribute is called `title`. There are quite a few other places where it mentioned - recommended is that in all those places, you substitute the `title` with your specific column name.
 * `value="{{ old('title') }}"` basically gives you the value you have written, if you refresh the page, so that you don't lose the text you have written, in case of accidental refreshing.
+* You can add `required` to the `input` field to use client-side validation. You can add minimum and maximum attributes that will further develop your client-side validation.
 * In the following example, it is also given how to handle `@error`. Basically you can copy this code and just update all the attributes that are now equal to `title`.
 
 Here is a part of the `posts.create` blade file:
@@ -525,7 +526,7 @@ Which on its side calls the `PostController` and the `store` method:
         return redirect()->route('posts.index');
     }
 ```
-Here a validation of the data sent is made - this is called server-side validation. This method redirects the user to the list of posts - `posts.index` so no extra view is made for the `store` method.
+Here a validation of the data sent is made - this is called _**server-side validation**_. This method redirects the user to the list of posts - `posts.index` so no extra view is made for the `store` method.
 
 8. Edit button, route, method, blade file
 9. Update route and method
