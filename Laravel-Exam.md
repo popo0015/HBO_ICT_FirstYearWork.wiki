@@ -528,7 +528,77 @@ Which on its side calls the `PostController` and the `store` method:
 ```
 Here a validation of the data sent is made - this is called _**server-side validation**_. This method redirects the user to the list of posts - `posts.index` so no extra view is made for the `store` method.
 
-8. Edit button, route, method, blade file
-9. Update route and method
-10. Delete button, route, method, blade component
-11. Destroy route and method
+8. Edit
+First you need to add a button in your `show.blade.php`:
+```php
+<a href="{{ route('bars.edit', $bar) }}" class="button is-primary">Edit</a>
+```
+Then we need to specify the actions that the edit method in the `BarController`should do. We have to pass our `$bar` element to the controller in order for the next blade file to know which `$bar` to edit. In the controller you also pass the same attribute, and specify it as a parameter:
+```php
+public function edit(Bar $bar)
+    {
+        return view('bars.edit', [
+            'bar' => $bar
+        ]);
+    }
+```
+Now we create an edit blade file that will contain a form - almost the same as the form as in the create file:
+```php
+<x-main>
+    <form action="{{route('bars.update', $bar)}}" method="POST">
+        @csrf
+        @method('PUT')
+        <div>
+            Title
+            <input type="text" name="name" value="{{old('title', $bar)}}">
+            @error('name')<p>{{$message}}</p>@enderror
+        </div>
+        // ...
+        <button type="submit" class="button is-primary">Save</button>
+        <button type="reset" class="button is-warning">Reset</button>
+    </form>
+</x-main>
+```
+The `update` method in the controller, should be very similar to the `store` function:
+```php
+public function update(Request $request, Bar $bar)
+    {
+        // Validate the request
+        $validated = $request->validate([
+            'name' => 'required',
+            'waldo' => '',
+            'grault' => '',
+        ]);
+
+        $bar->update($validated);
+
+        return redirect()->route('bars.show', $bar);
+    }
+```
+With this, your edit/updating is finished! Now you can start with the delete!
+
+9. Delete button
+If you are using separate routes for each method, in the same place where you added the link to the edit button, now we have to add a delete button:
+```php
+<a href="{{ route('bars.delete') }}" class="button is-warning">Delete</a>
+```
+In the controller, you have to return a view in the `delete` method, then create a `delete.blade.php`, where you should only have a text asking the user if he actually wants to delete and a Delete + Cancel buttons. The delete button should lead to the `destroy` method.
+
+If you are using `resource` route - it doesn't have delete method, but directly a destroy one. The idea is that you can make a pop-up that shows up (using Modals or some JavaScript), so that you don't have to create a separate method and view file. There are several ways to delete:
+* The simplest way to do it is by adding a form with a button that links directly to the `destroy` method, but there is no conformation what so ever:
+```sh
+//you put this in the show.blade.php
+<form method="POST" action="{{route('bars.destroy', $bar)}}">
+    @csrf
+    @method('DELETE')
+    <button type="submit" class="button is-danger">Delete</button>
+</form>
+
+//and this is the destroy method from the controller
+public function destroy(Bar $bar)
+    {
+        $bar->delete();
+        return redirect()->route('bars.index');
+    }
+```
+* There is option to use a modal.
