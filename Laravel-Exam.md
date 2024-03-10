@@ -80,7 +80,21 @@ public function up(): void
         });
     }
 ```
-11. 
+11. In the two models you have to specify the relationship (one-to-many) using `HasMany` and `BelongsTo`:
+In the parent model:
+```php
+public function users(): HasMany
+    {
+        return $this->hasMany(User::class);
+    }
+```
+In the child model:
+```php
+public function bar(): BelongsTo
+    {
+        return $this->belongsTo(Bar::class);
+    }
+```
 
 ## Cloning a repository
 > [!NOTE]  
