@@ -619,5 +619,5 @@ public function index() {
 ```
 And then in the `index.blade.php` you have to add (after everything displayed) the html tag to display the different pages:
 ```php
-<div>{{$bars->links()}}</div>
+<div>{{$bars->links('pagination::bootstrap-4')}}</div>
 ```
