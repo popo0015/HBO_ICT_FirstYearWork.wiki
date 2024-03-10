@@ -12,6 +12,7 @@
 - [Migrations and seeders](#migrations-and-seeders)
 - [Factories](#factories)
 - [Simple CRUD](#simple-crud)
+- [Pagination](#pagination)
 
 ---
 
@@ -602,3 +603,21 @@ public function destroy(Bar $bar)
     }
 ```
 * There is option to use a modal.
+
+
+***
+
+
+## Pagination
+Pagination, also known as paging, is the process of dividing a document into discrete pages, either electronic pages or printed pages. In our project this will basically consist of presenting the list of news/bars on the index page in several `pages` - viewing only for example 5 at a time, and then having at the bottom the number of pages shown. To do this you have to change the `index` method in the controller:
+```php
+public function index() {
+    return view('bars.index', [
+        'bars' => Bar:paginate(5)
+    ]);
+}
+```
+And then in the `index.blade.php` you have to add (after everything displayed) the html tag to display the different pages:
+```html
+<div>{{$bars->links()}}</div>
+```
