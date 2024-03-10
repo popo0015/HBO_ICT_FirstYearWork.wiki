@@ -148,6 +148,11 @@ php artisan make:view name.ofView
 ```
 That will create a file called `ofView` in the folder 'name' in the folder `resources/views`. Basically the dot structure when writing views' names will indicate a folder-file structure.
 
+There is an option to add classes based on in-line if statements. In the following example I am using one of the columns of the table in the database as a value (you will learn about tables, migrations, etc. later on):
+```php
+<div class="content @if($bar->grault >= pi()) has-background-success @endif">
+```
+
 ***
 
 ## Controllers
