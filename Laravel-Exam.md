@@ -13,6 +13,7 @@
 - [Factories](#factories)
 - [Simple CRUD](#simple-crud)
 - [Pagination](#pagination)
+- [Derived attributes](#derived-attributes)
 
 ---
 
@@ -621,3 +622,32 @@ And then in the `index.blade.php` you have to add (after everything displayed) t
 ```php
 <div>{{$bars->links('pagination::bootstrap-4')}}</div>
 ```
+
+
+***
+
+
+## Derived attributes
+Derived attributes or better said "calculated fields" are columns of the table that do not exist in the database, but you define them in your model and use them in your code (as equal as a real table column). They contain some calculations based on the other columns. In order to define a derived attribute, you need to specify its logic in the model and then you can call them the same way you call other columns:
+```php
+/**
+     * Get the derived 'ordan' attribute.
+     *
+     * @return string
+     */
+    public function ordan(): Attribute
+    {
+        if ($this->waldo == null) {
+            $result = 'empty';
+        } elseif ($this->grault < pi()) {
+            $result = 'low';
+        } else {
+            $result = 'normal';
+        }
+
+        return Attribute::make(
+            get: fn() => $result
+        );
+    }
+```
+And then in the blade files you can call that attribute just like the other columns: `{{$bar->ordan}}`.
