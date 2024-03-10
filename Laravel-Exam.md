@@ -618,6 +618,6 @@ public function index() {
 }
 ```
 And then in the `index.blade.php` you have to add (after everything displayed) the html tag to display the different pages:
-```html
+```php
 <div>{{$bars->links()}}</div>
 ```
