@@ -56,6 +56,31 @@ $table->string('name');
 7. You create a model - `php artisan make:model Bar` and add in a `protected $fillable = [];` all the names of the columns of your table.
 8. You need to make a seeder - `php artisan make:seeder BarSeeder` and you can either implement the information with a `$data` attribute and then a `@foreach` like in [seeders](#seeders) or you can use [factories](#factories).
 9. Start implementing the [CRUD](#simple-crud) by adding a loop in the index page and then the create, show, edit, delete views.
+10. Update/create the extra tables you need to make a relationship with:
+* either create a new table - see how to do this [here](#database)
+* or update the current table with a new migration, for example `php artisan make:migration update_users_table`:
+```php
+public function up(): void
+    {
+        Schema::table('users', function (Blueprint $table) {
+            $table->foreignId('bars_id')
+                ->after('id')
+                ->nullable()
+                ->constrained()
+                ->cascadeOnUpdate()
+                ->cascadeOnDelete();
+        });
+    }
+
+
+    public function down(): void
+    {
+        Schema::table('users', function (Blueprint $table) {
+            $table->dropForeign(['bars_id']);
+        });
+    }
+```
+11. 
 
 ## Cloning a repository
 > [!NOTE]  
