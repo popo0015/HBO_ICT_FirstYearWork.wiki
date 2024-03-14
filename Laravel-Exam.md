@@ -654,7 +654,7 @@ public function destroy(Bar $bar)
         <div class="modal-content">
             <div class="box">
                 <p>Are you sure you want to delete the Bar?</p>
-                <form method="POST" id="deleteForm" action="{{ route('bars.destroy', $bar) }}">
+                <form method="POST" action="{{ route('bars.destroy', $bar) }}">
                     @csrf
                     @method('DELETE')
                     <button class="button is-danger" type="submit">Delete</button>
