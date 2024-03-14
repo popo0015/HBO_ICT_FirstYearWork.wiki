@@ -647,7 +647,31 @@ public function destroy(Bar $bar)
         return redirect()->route('bars.index');
     }
 ```
-* There is option to use a modal.
+* There is option to use a modal. Here is how I have done it:
+```php
+<div class="modal">
+        <div class="modal-background" onclick="toggleModal()"></div>
+        <div class="modal-content">
+            <div class="box">
+                <p>Are you sure you want to delete the Bar?</p>
+                <form method="POST" id="deleteForm" action="{{ route('bars.destroy', $bar) }}">
+                    @csrf
+                    @method('DELETE')
+                    <button class="button is-danger" type="submit">Delete</button>
+                </form>
+                <button class="button is-warning" onclick="toggleModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleModal() {
+            const modal = document.querySelector('.modal');
+            modal.classList.toggle('is-active');
+        }
+    </script>
+```
+That is put in the show method for the `bars` in this instance.
 
 
 ***
