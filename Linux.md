@@ -1,6 +1,7 @@
 # Docker
 
 * [Containers](#Containers)
+* [Multi-container applications](#Multi-container-applications)
 
 **Docker:** It is a set of platform as a service products that use OS-level virtualization to deliver software in packages called containers. The service has both free and premium tiers. The software that hosts the containers is called Docker Engine.
 
@@ -84,3 +85,8 @@ OR you can directly run it from Docker Desktop. Once the build is complete, an i
 ```sh
 docker stop welcome-to-docker
 ```
+
+## Multi-container applications
+Imagine how great it would be if a tool could start multiple containers with a single command. That tool is Docker Compose. A key document to review is `compose.yaml` file - this file tells Docker how to run your application.
+An important command you need to run in the terminal is `docker compose up -d`. This command builds and runs all the services listed in the compose file.
+* if you want to view real-time changes to your application you can run `docker compose watch`.
