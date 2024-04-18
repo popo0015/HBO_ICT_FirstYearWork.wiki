@@ -26,3 +26,8 @@ How to install Docker (specifically on Windows).
 * In the Settings icon -> Resources -> WSL Integration you have to tick Ubuntu
 ![image](https://github.com/popo0015/HBO_ICT_FirstYearWork/assets/140910613/36854cf3-92f1-4e52-bc39-304ce7d2426a)
 
+# Some Docker Information
+## Containers
+A Docker container is a standardized, encapsulated environment that runs applications. A container is managed using the Docker API or CLI. It is a process created from an image (blueprint). A Docker image is a read-only template used to build containers. Images are used to store and ship applications.
+
+![image](https://github.com/popo0015/HBO_ICT_FirstYearWork/assets/140910613/395759da-5609-41d5-a78c-808b45b87233)
