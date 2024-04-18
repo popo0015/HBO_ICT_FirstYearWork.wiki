@@ -35,9 +35,12 @@ A Docker container is a standardized, encapsulated environment that runs applica
 
 ![image](https://github.com/popo0015/HBO_ICT_FirstYearWork/assets/140910613/395759da-5609-41d5-a78c-808b45b87233)
 
+
+* `cd ~` - This takes you to your home directory, which is typically /home/your_username/, where your_username is your WSL username - here you can clone the repo you want
 * Cloning a repository happens in the same manner, but this time you run the `git clone` command in the Ubuntu terminal.
-* Then you have to specify the container's name - `cd welcome-to-docker`.
-* A `Dockerfile` is needed for a project to be run in Docker. Here is an example `Dockerfile`:
+* Then you have to specify the container's name - `cd welcome-to-docker` if you want to work in this folder in the terminal.
+* To open this repo in an IDE - there is a `Remote Development` option - there you need to make the connection to WSL and you can visualize your folder there. It will be in `\\wsl.localhost\Ubuntu\home\your-user-name\welcome-to-docker`. Then your IDE will reboot and it will open your repo in a separate window that now is running your repo on Linux.
+* A `Dockerfile` is needed for a project to be run in Docker (to create an image). Here is an example `Dockerfile`:
 ```sh
 # Start your image with a node base image
 FROM node:18-alpine
@@ -63,5 +66,21 @@ EXPOSE 3000
 # Start the app using serve command
 CMD [ "serve", "-s", "build" ]
 ```
-* It will be pulled in the Images tab. You need to run it and it will appear in the Containers.
-* You have to open it in your IDE
+* You need to run a `build` command in the terminal. This command builds a Docker image with the tag `welcome-to-docker` from the `Dockerfile` in the current directory:
+```sh
+docker build -t welcome-to-docker .
+```
+* To run the app you need to use the following command:
+```sh
+docker run -d -p 8088:3000 --name welcome-to-docker welcome-to-docker
+```
+_-d_ runs the container in detached mode (in the background). <br>
+_-p 8088:3000_ maps port 3000 inside the container (Linux) to port 8088 on your host machine (Windows). This allows you to access the application via port 8088 on your localhost -> `http://localhost:8088/`). <br>
+_--name welcome-to-docker_ gives your running container a name, making it easier to reference.). <br>
+_welcome-to-docker_ at the end specifies the image to use.
+
+OR you can directly run it from Docker Desktop. Once the build is complete, an image will appear in the Images tab. Select the image name to see its details. Select Run to run it as a container. In the Optional settings remember to specify a port number (something like 8089 - the port that you will use in Windows to access the application). 
+* When you're done, you can stop the container with:
+```sh
+docker stop welcome-to-docker
+```
