@@ -2,6 +2,8 @@
 
 * [Containers](#Containers)
 * [Multi-container applications](#Multi-container-applications)
+* [Persist your data between containers](#Persist-your-data-between-containers)
+* [Containerize your application](#Containerize-your-application)
 
 **Docker:** It is a set of platform as a service products that use OS-level virtualization to deliver software in packages called containers. The service has both free and premium tiers. The software that hosts the containers is called Docker Engine.
 
@@ -32,7 +34,7 @@ How to install Docker (specifically on Windows).
 
 # Some Docker Information
 ## Containers
-A Docker container is a standardized, encapsulated environment that runs applications. A container is managed using the Docker API or CLI. It is a process created from an image (blueprint). A Docker image is a read-only template used to build containers. Images are used to store and ship applications. SIMPLY SAID Containers are an isolated environment to run any code.
+A Docker container is a standardized, encapsulated environment that runs applications. A container is managed using the Docker API or CLI. It is a process created from an image (blueprint). A Docker image is a read-only template used to build containers. Images are used to store and ship applications. SIMPLY SAID Containers are an isolated environment to run any code. Docker isolates all content, code, and data in a container from your local filesystem. This means, that when you delete a container within Docker Desktop, all the content within it is deleted.
 
 ![image](https://github.com/popo0015/HBO_ICT_FirstYearWork/assets/140910613/395759da-5609-41d5-a78c-808b45b87233)
 
@@ -90,3 +92,22 @@ docker stop welcome-to-docker
 Imagine how great it would be if a tool could start multiple containers with a single command. That tool is Docker Compose. A key document to review is `compose.yaml` file - this file tells Docker how to run your application.
 An important command you need to run in the terminal is `docker compose up -d`. This command builds and runs all the services listed in the compose file.
 * if you want to view real-time changes to your application you can run `docker compose watch`.
+
+## Persist your data between containers
+Sometimes you may want to persist data that a container generated. This is when you can use volumes. In other words, if you want to persist data even after a container is deleted, you can use a volume. A volume is a location in your local filesystem, managed by Docker. To add a volume to your project, simply go to the `compose.yaml` file and uncomment the the volumes lines, for example:
+```sh
+todo-database:
+    # ...
+    volumes:
+      - database:/data/db
+                      
+# ...
+volumes:
+  database:
+```
+Now, no matter how often you delete and restart the container, your data is persisted and accessible to any container on your system by mounting the database volume. Docker will check for a volume and create one if there is none present.
+
+## Containerize your application
+When working with containers, you usually need to create a `Dockerfile` to define your image and a `compose.yaml` file to define how to run it.
+
+To help you create these files, Docker has a command called `docker init`. Run this command in a project folder, and Docker will create all the required files needed. `docker init` walks you through a few questions to configure your project with sensible defaults. Once you have answered all the questions, you may run `docker compose up` to run your project. There is a chance, however, that the `Dockerfile` and `compose.yaml` file created for your project need additional changes. In this case, you may need to look up the [Dockerfile reference⁠](https://docs.docker.com/engine/reference/builder/) and [Compose file reference⁠](https://docs.docker.com/compose/compose-file/) in Docker's documentation.
