@@ -1,4 +1,7 @@
 # Docker
+
+* [Containers](#Containers)
+
 **Docker:** It is a set of platform as a service products that use OS-level virtualization to deliver software in packages called containers. The service has both free and premium tiers. The software that hosts the containers is called Docker Engine.
 
 **WSL:** Windows Subsystem for Linux is a feature of Microsoft Windows that allows developers to run a Linux environment without the need for a separate virtual machine or dual booting. There are two versions of WSL: WSL 1 and WSL 2.
@@ -28,6 +31,6 @@ How to install Docker (specifically on Windows).
 
 # Some Docker Information
 ## Containers
-A Docker container is a standardized, encapsulated environment that runs applications. A container is managed using the Docker API or CLI. It is a process created from an image (blueprint). A Docker image is a read-only template used to build containers. Images are used to store and ship applications.
+A Docker container is a standardized, encapsulated environment that runs applications. A container is managed using the Docker API or CLI. It is a process created from an image (blueprint). A Docker image is a read-only template used to build containers. Images are used to store and ship applications. SIMPLY SAID Containers are an isolated environment to run any code.
 
 ![image](https://github.com/popo0015/HBO_ICT_FirstYearWork/assets/140910613/395759da-5609-41d5-a78c-808b45b87233)
